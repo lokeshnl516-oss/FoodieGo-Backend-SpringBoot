@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Items - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Home</a></li>
+                <li class="nav-item"><a href="/admin/dashboard">Dashboard</a></li>
+                <li class="nav-item"><a href="/admin/manage-items" style="background: rgba(255,255,255,0.3);">Manage Items</a></li>
+                <li class="nav-item"><a href="/admin/manage-orders">Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="color: var(--secondary-color); margin-bottom: 2rem;">Manage Food Items</h1>
+
+        <div th:if="${param.success}" class="alert alert-success">
+            <p th:text="${param.success}"></p>
+        </div>
+
+        <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <h2>Add New Item</h2>
+            <form method="POST" th:action="@{/admin/add-item}">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Item Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" name="category" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" name="description" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" name="price" step="0.01" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Item</button>
+            </form>
+        </div>
+
+        <h2 style="margin-bottom: 1rem;">Food Items List</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.itemId}"></td>
+                    <td th:text="${item.name}"></td>
+                    <td th:text="${item.category}"></td>
+                    <td th:text="'₹' + ${#numbers.formatDecimal(item.price, 1, 2)}"></td>
+                    <td th:text="${item.isAvailable ? 'Yes' : 'No'}"></td>
+                    <td>
+                        <div class="action-buttons">
+                            <a th:href="@{/admin/delete-item/{id}(id=${item.itemId})}" class="btn btn-danger btn-small" onclick="return confirm('Are you sure?')">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

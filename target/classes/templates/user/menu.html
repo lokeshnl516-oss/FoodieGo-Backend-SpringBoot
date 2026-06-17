@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Home</a></li>
+                <li class="nav-item"><a href="/user/menu" style="background: rgba(255,255,255,0.3);">Menu</a></li>
+                <li class="nav-item"><a href="/user/cart">Cart</a></li>
+                <li class="nav-item"><a href="/user/orders">My Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">Our Menu</h1>
+
+        <div th:if="${message}" class="alert alert-success">
+            <p th:text="${message}"></p>
+        </div>
+
+        <div th:each="category, stat : ${itemsByCategory}">
+            <h2 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;" th:text="${category.key}"></h2>
+
+            <div class="menu-grid">
+                <div th:each="item : ${category.value}" class="menu-card">
+                    <div class="menu-card-image">🍽️</div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title" th:text="${item.name}"></h3>
+                        <p class="menu-card-description" th:text="${item.description}"></p>
+                        <div class="menu-card-price" th:text="'₹' + ${#numbers.formatDecimal(item.price, 1, 2)}"></div>
+                        
+                        <form method="POST" th:action="@{/user/add-to-cart}">
+                            <div class="menu-card-actions">
+                                <input type="hidden" name="itemId" th:value="${item.itemId}">
+                                <input type="number" name="quantity" value="1" min="1" max="10" required>
+                                <button type="submit" class="btn btn-primary btn-small">Add to Cart</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

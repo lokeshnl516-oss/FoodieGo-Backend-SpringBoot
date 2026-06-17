@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Home</a></li>
+                <li class="nav-item"><a href="/user/menu">Menu</a></li>
+                <li class="nav-item"><a href="/user/cart">Cart</a></li>
+                <li class="nav-item"><a href="/user/orders" style="background: rgba(255,255,255,0.3);">My Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">My Orders</h1>
+
+        <div th:if="${#lists.isEmpty(orders)}">
+            <div style="text-align: center; padding: 2rem;">
+                <p style="font-size: 1.1rem; color: var(--text-light);">No orders yet</p>
+                <a href="/user/menu" class="btn btn-primary" style="margin-top: 1rem;">Browse Menu</a>
+            </div>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(orders)}">
+            <div th:each="order : ${orders}" class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">Order #<span th:text="${order.orderId}"></span></div>
+                        <p style="color: var(--text-light); margin-top: 0.5rem;" th:text="${#dates.format(order.orderDate, 'dd MMM yyyy, HH:mm')}"></p>
+                    </div>
+                    <div class="order-status" th:classappend="${'status-' + order.status.name().toLowerCase()}" th:text="${order.status}"></div>
+                </div>
+
+                <div class="order-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Total Amount</span>
+                        <span class="detail-value" th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Items Count</span>
+                        <span class="detail-value" th:text="${#lists.size(order.orderItems)}"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Delivery Date</span>
+                        <span class="detail-value" th:text="${order.deliveryDate != null ? #dates.format(order.deliveryDate, 'dd MMM yyyy') : 'TBD'}"></span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <h4 style="margin-bottom: 0.5rem;">Items:</h4>
+                    <ul style="list-style-position: inside; color: var(--text-light);">
+                        <li th:each="item : ${order.orderItems}" th:text="${item.quantity + 'x ' + item.foodItem.name + ' @ ₹' + #numbers.formatDecimal(item.price, 1, 2)}"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Home</a></li>
+                <li class="nav-item"><a href="/admin/dashboard">Dashboard</a></li>
+                <li class="nav-item"><a href="/admin/manage-items">Manage Items</a></li>
+                <li class="nav-item"><a href="/admin/manage-orders" style="background: rgba(255,255,255,0.3);">Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="color: var(--secondary-color); margin-bottom: 2rem;">Manage Orders</h1>
+
+        <div th:if="${param.success}" class="alert alert-success">
+            <p th:text="${param.success}"></p>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>User</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.orderId}"></td>
+                    <td th:text="${order.user.name}"></td>
+                    <td th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}"></td>
+                    <td>
+                        <span class="order-status" th:classappend="${'status-' + order.status.name().toLowerCase()}" th:text="${order.status}"></span>
+                    </td>
+                    <td th:text="${#dates.format(order.orderDate, 'dd MMM yyyy')}"></td>
+                    <td>
+                        <div class="action-buttons">
+                            <a th:href="@{/admin/order-details/{id}(id=${order.orderId})}" class="btn btn-primary btn-small">View</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

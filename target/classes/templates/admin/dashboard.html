@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/" >Home</a></li>
+                <li class="nav-item"><a href="/admin/dashboard" style="background: rgba(255,255,255,0.3);">Dashboard</a></li>
+                <li class="nav-item"><a href="/admin/manage-items">Manage Items</a></li>
+                <li class="nav-item"><a href="/admin/manage-orders">Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--secondary-color); margin-bottom: 2rem;">Admin Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-value" th:text="${pendingOrders}"></div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" th:text="${completedOrders}"></div>
+                <div class="stat-label">Completed Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" th:text="${totalFoodItems}"></div>
+                <div class="stat-label">Food Items</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="/admin/manage-items" class="btn btn-primary">Manage Food Items</a>
+            <a href="/admin/manage-orders" class="btn btn-secondary">View All Orders</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

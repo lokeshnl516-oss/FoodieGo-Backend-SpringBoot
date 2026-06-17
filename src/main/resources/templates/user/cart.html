@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FoodieGo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-logo">
+                <a href="/">🍽️ FoodieGo</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Home</a></li>
+                <li class="nav-item"><a href="/user/menu">Menu</a></li>
+                <li class="nav-item"><a href="/user/cart" style="background: rgba(255,255,255,0.3);">Cart</a></li>
+                <li class="nav-item"><a href="/user/orders">My Orders</a></li>
+                <li class="nav-item"><a href="/auth/logout" class="logout">Logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">Shopping Cart</h1>
+
+        <div th:if="${error}" class="alert alert-error">
+            <p th:text="${error}"></p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(cart)}">
+            <div style="text-align: center; padding: 2rem;">
+                <p style="font-size: 1.1rem; color: var(--text-light);">Your cart is empty</p>
+                <a href="menu.html" class="btn btn-primary" style="margin-top: 1rem;">Continue Shopping</a>
+            </div>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(cart)}">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${cart}">
+                        <td th:text="${item.item.name}"></td>
+                        <td th:text="'₹' + ${#numbers.formatDecimal(item.item.price, 1, 2)}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="'₹' + ${#numbers.formatDecimal(item.item.price.multiply(item.quantity), 1, 2)}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span th:text="'₹' + ${#numbers.formatDecimal(totalAmount, 1, 2)}"></span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <span th:text="'₹' + ${#numbers.formatDecimal(totalAmount, 1, 2)}"></span>
+                </div>
+
+                <form method="POST" th:action="@{/user/place-order}" style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Place Order</button>
+                </form>
+
+                <a href="menu.html" class="btn btn-secondary" style="width: 100%; padding: 1rem; text-align: center; margin-top: 1rem;">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FoodieGo Canteen System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
