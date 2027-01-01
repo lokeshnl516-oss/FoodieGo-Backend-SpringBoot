@@ -48,7 +48,7 @@ public class JwtUtil {
             Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
-                .parseClaimsJws(token);
+                .parseSignedClaims(token);
             return true;
         } catch (Exception e) {
             log.error("JWT validation error: {}", e.getMessage());
@@ -60,7 +60,7 @@ public class JwtUtil {
         return Jwts.parser()
             .verifyWith(getSigningKey())
             .build()
-            .parseClaimsJws(token)
+            .parseSignedClaims(token)
             .getPayload();
     }
 }
