@@ -76,7 +76,7 @@ public class UserRestController {
             order.getOrderId(),
             order.getUser().getUserId(),
             order.getTotalAmount(),
-            order.getStatus(),
+            order.getStatus().name(),
             order.getCreatedAt(),
             order.getUpdatedAt(),
             items
