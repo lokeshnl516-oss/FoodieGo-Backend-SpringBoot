@@ -37,7 +37,7 @@ public class AdminRestController {
             new Object() {
                 public long getTotalItems() { return totalItems; }
                 public long getTotalOrders() { return totalOrders; }
-                public double getTotalRevenue() { return totalRevenue; }
+                public BigDecimal getTotalRevenue() { return totalRevenue; }
             }));
     }
 
@@ -60,7 +60,7 @@ public class AdminRestController {
         item.setPrice(dto.getPrice());
         item.setIsAvailable(true);
 
-        FoodItem saved = foodItemService.saveFoodItem(item);
+        FoodItem saved = foodItemService.addFoodItem(item);
         FoodItemDTO response = new FoodItemDTO(saved.getItemId(), saved.getName(), saved.getCategory(),
             saved.getDescription(), saved.getPrice(), saved.getIsAvailable());
 
@@ -81,7 +81,7 @@ public class AdminRestController {
         item.setDescription(dto.getDescription());
         item.setPrice(dto.getPrice());
 
-        FoodItem updated = foodItemService.saveFoodItem(item);
+        FoodItem updated = foodItemService.updateFoodItem(item);
         FoodItemDTO response = new FoodItemDTO(updated.getItemId(), updated.getName(), updated.getCategory(),
             updated.getDescription(), updated.getPrice(), updated.getIsAvailable());
 
@@ -134,7 +134,7 @@ public class AdminRestController {
             order.getOrderId(),
             order.getUser().getUserId(),
             order.getTotalAmount(),
-            order.getStatus(),
+            order.getStatus().name(),
             order.getCreatedAt(),
             order.getUpdatedAt(),
             items
