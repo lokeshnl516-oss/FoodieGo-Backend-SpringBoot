@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.math.BigDecimal;
 import java.util.stream.Collectors;
 
 @RestController
@@ -28,9 +29,9 @@ public class AdminRestController {
     public ResponseEntity<ApiResponse<Object>> getDashboard() {
         long totalItems = foodItemService.getAllFoodItems().size();
         long totalOrders = orderService.getAllOrders().size();
-        double totalRevenue = orderService.getAllOrders().stream()
-            .mapToDouble(Order::getTotalAmount)
-            .sum();
+        BigDecimal totalRevenue = orderService.getAllOrders().stream()
+            .map(Order::getTotalAmount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return ResponseEntity.ok(ApiResponse.success("Dashboard stats", 
             new Object() {
