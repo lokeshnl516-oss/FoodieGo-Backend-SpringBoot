@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Integer> {
-    List<Order> findByUserIdOrderByOrderDateDesc(Integer userId);
+    List<Order> findByUser_UserIdOrderByOrderDateDesc(Integer userId);
     List<Order> findByStatusOrderByOrderDateDesc(OrderStatus status);
     long countByStatus(OrderStatus status);
 }
