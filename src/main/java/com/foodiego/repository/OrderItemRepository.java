@@ -7,5 +7,5 @@ import java.util.List;
 
 @Repository
 public interface OrderItemRepository extends JpaRepository<OrderItem, Integer> {
-    List<OrderItem> findByOrderId(Integer orderId);
+    List<OrderItem> findByOrder_OrderId(Integer orderId);
 }
