@@ -97,7 +97,7 @@ public class OrderService {
         order.setUser(user);
         order.setStatus(OrderStatus.PENDING);
 
-        double totalAmount = 0;
+        BigDecimal totalAmount = BigDecimal.ZERO;
         Order savedOrder = orderRepository.save(order);
 
         for (OrderRequest.OrderItemRequest itemRequest : items) {
@@ -111,7 +111,7 @@ public class OrderService {
             orderItem.setPrice(foodItem.getPrice());
 
             orderItemRepository.save(orderItem);
-            totalAmount += foodItem.getPrice() * itemRequest.getQuantity();
+            totalAmount = totalAmount.add(foodItem.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity())));
         }
 
         order.setTotalAmount(totalAmount);
