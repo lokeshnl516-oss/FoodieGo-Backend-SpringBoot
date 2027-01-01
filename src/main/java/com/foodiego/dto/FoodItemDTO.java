@@ -3,6 +3,7 @@ package com.foodiego.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
 
 @Data
 @AllArgsConstructor
@@ -12,6 +13,6 @@ public class FoodItemDTO {
     private String name;
     private String category;
     private String description;
-    private Double price;
+    private BigDecimal price;
     private Boolean isAvailable;
 }
