@@ -14,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.ArrayList;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderService {
@@ -52,7 +54,7 @@ public class OrderService {
     }
 
     public List<Order> getUserOrders(Integer userId) {
-        return orderRepository.findByUserIdOrderByOrderDateDesc(userId);
+        return orderRepository.findByUser_UserIdOrderByOrderDateDesc(userId);
     }
 
     public List<Order> getOrdersByStatus(OrderStatus status) {
@@ -86,42 +88,47 @@ public class OrderService {
     }
 
     public List<OrderItem> getOrderItems(Integer orderId) {
-        return orderItemRepository.findByOrderId(orderId);
+        return orderItemRepository.findByOrder_OrderId(orderId);
     }
 
+    @Transactional
     public Order createOrder(String email, List<OrderRequest.OrderItemRequest> items) {
         User user = userRepository.findByEmail(email)
             .orElseThrow(() -> new RuntimeException("User not found"));
-
+        if (items == null || items.isEmpty()) {
+            throw new IllegalArgumentException("Order must contain at least one item");
+        }
         Order order = new Order();
         order.setUser(user);
         order.setStatus(OrderStatus.PENDING);
-
         BigDecimal totalAmount = BigDecimal.ZERO;
-        Order savedOrder = orderRepository.save(order);
-
-        for (OrderRequest.OrderItemRequest itemRequest : items) {
-            FoodItem foodItem = foodItemRepository.findById(itemRequest.getItemId())
+        List<OrderItem> orderItems = new ArrayList<>();
+        for (OrderRequest.OrderItemRequest request : items) {
+            if (request == null || request.getItemId() == null || request.getQuantity() == null || request.getQuantity() <= 0) {
+                throw new IllegalArgumentException("Invalid item or quantity");
+            }
+            FoodItem foodItem = foodItemRepository.findById(request.getItemId())
                 .orElseThrow(() -> new RuntimeException("Food item not found"));
-
+            if (!Boolean.TRUE.equals(foodItem.getIsAvailable())) {
+                throw new IllegalArgumentException("Food item unavailable");
+            }
             OrderItem orderItem = new OrderItem();
-            orderItem.setOrder(savedOrder);
+            orderItem.setOrder(order);
             orderItem.setFoodItem(foodItem);
-            orderItem.setQuantity(itemRequest.getQuantity());
+            orderItem.setQuantity(request.getQuantity());
             orderItem.setPrice(foodItem.getPrice());
-
-            orderItemRepository.save(orderItem);
-            totalAmount = totalAmount.add(foodItem.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity())));
+            orderItems.add(orderItem);
+            totalAmount = totalAmount.add(foodItem.getPrice().multiply(BigDecimal.valueOf(request.getQuantity())));
         }
-
         order.setTotalAmount(totalAmount);
+        order.setOrderItems(orderItems);
         return orderRepository.save(order);
     }
 
     public List<Order> getUserOrders(String email) {
         User user = userRepository.findByEmail(email)
             .orElseThrow(() -> new RuntimeException("User not found"));
-        return orderRepository.findByUserIdOrderByOrderDateDesc(user.getUserId());
+        return orderRepository.findByUser_UserIdOrderByOrderDateDesc(user.getUserId());
     }
 
     public Order updateOrderStatus(Integer orderId, String status) {
