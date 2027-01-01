@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.Date;
 import java.util.List;
+import java.math.BigDecimal;
 
 @Data
 @AllArgsConstructor
@@ -12,7 +13,7 @@ import java.util.List;
 public class OrderResponse {
     private Integer orderId;
     private Integer userId;
-    private Double totalAmount;
+    private BigDecimal totalAmount;
     private String status;
     private Date createdAt;
     private Date updatedAt;
@@ -25,6 +26,6 @@ public class OrderResponse {
         private Integer itemId;
         private String itemName;
         private Integer quantity;
-        private Double price;
+        private BigDecimal price;
     }
 }
